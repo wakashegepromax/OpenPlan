@@ -172,7 +172,7 @@ describe('Microsoft Project XML import: edge cases', () => {
   });
 
   it('reads a full baseline: dates, duration, work and cost', () => {
-    const base = '<Baseline><Number>0</Number><Start>2026-03-02T08:00:00</Start><Finish>2026-03-04T17:00:00</Finish><Duration>PT24H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT20H30M0S</Work><Cost>1234.5</Cost></Baseline>';
+    const base = '<Baseline><Number>0</Number><Start>2026-03-02T08:00:00</Start><Finish>2026-03-04T17:00:00</Finish><Duration>PT24H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT20H30M0S</Work><Cost>123450</Cost></Baseline>';
     const r = projectFromMspXml(wrap(`<Tasks>${task(1, 'A', 1, dur(16) + base)}${task(2, 'B', 1, dur(8))}</Tasks>`));
     expect(r.warnings).toEqual([]);
     expect(Object.keys(r.project.baseline!.tasks)).toEqual([String(r.project.tasks[0].uid)]);

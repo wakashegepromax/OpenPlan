@@ -144,13 +144,15 @@ describe('Microsoft Project XML export', () => {
     // every task in the baseline gets a Baseline number 0, in schema order, after any predecessor links
     const taskEls = Array.from(d.getElementsByTagName('Tasks')[0].children).slice(1);
     expect(taskEls).toHaveLength(p.tasks.length);
-    taskEls.forEach(el => {
+    taskEls.forEach((el, i) => {
       const names = Array.from(el.children).map(c => c.localName);
       expect(names.filter(n => n === 'Baseline')).toHaveLength(1);
       if (names.includes('PredecessorLink')) expect(names.indexOf('Baseline')).toBeGreaterThan(names.lastIndexOf('PredecessorLink'));
       const base = Array.from(el.children).find(c => c.localName === 'Baseline')!;
       expect(Array.from(base.children).map(c => c.localName)).toEqual(ORDER.Baseline);
       expect(base.children[0].textContent).toBe('0');
+      // Microsoft Project stores costs multiplied by 100
+      expect(Number(base.getElementsByTagName('Cost')[0].textContent)).toBeCloseTo(saved[p.tasks[i].uid].cost * 100, 2);
     });
     const back = projectFromMspXml(xml);
     expect(back.warnings).toEqual([]);

@@ -154,7 +154,8 @@ export function projectFromMspXml(text: string): ImportResult {
         start: bStart,
         finish: bFinish && bFinish !== '1984-01-01' ? bFinish : bStart,
         duration: bDur == null ? 0 : Math.max(0, round2(bDur / hpd)),
-        cost: Math.max(0, round2(num(b, 'Cost', 0))),
+        // Microsoft Project stores currency values multiplied by 100 (500 is written as 50000).
+        cost: Math.max(0, round2(num(b, 'Cost', 0) / 100)),
         work: bWork == null ? 0 : Math.max(0, round2(bWork))
       };
     });

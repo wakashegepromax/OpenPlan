@@ -119,7 +119,7 @@ export function projectToMspXml(p: Project, s: any): string {
       const bStart = U.parseDate(base.start)!, bFinish = U.parseDate(base.finish) ?? bStart, bDur = Math.max(0, +base.duration || 0);
       parts.push('<Baseline>' + el('Number', 0) + el('Start', at(bStart)) + el('Finish', bDur ? at(bFinish, true) : at(bStart)) +
         el('Duration', duration(bDur)) + el('DurationFormat', 7) + el('Work', workTime(Math.max(0, +base.work || 0))) +
-        el('Cost', round2(Math.max(0, +base.cost || 0))) + '</Baseline>');
+        el('Cost', round2(Math.max(0, +base.cost || 0) * 100)) + '</Baseline>');
     }
     add('<Task>' + parts.join('') + '</Task>');
   });
